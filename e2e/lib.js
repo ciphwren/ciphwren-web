@@ -123,16 +123,18 @@ exports.api = {
 // The items of a type whose content includes the text
 exports.itemsWith = async (type, text) => (await exports.api.items(type)).filter((x) => x.includes(text));
 
-// A browser with the app open. Errors on the page are collected and fail the test in close().
+// A browser with the app open. Errors on the page are collected and fail the test in close(), except
+// the console errors a test expects (expectConsoleError(), e.g. the browser logging a refused request).
 exports.open = async () => {
   const browser = await chromium.launch({ executablePath: config.chromium });
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   lastPage = page;
   const errors = [];
   lastErrors = errors;
+  const expected = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
-    if (m.type() === "error") {
+    if ((m.type() === "error") && !expected.some((re) => re.test(m.text()))) {
       errors.push(m.text().slice(0, 300));
     }
   });
@@ -140,6 +142,9 @@ exports.open = async () => {
   return {
     browser,
     page,
+    expectConsoleError(re) {
+      expected.push(re);
+    },
     async login() {
       // The app renders a navigation after the URL changes (React transitions): wait for the login page
       await page.getByRole("button", { name: "Log In" }).waitFor();
@@ -180,7 +185,7 @@ exports.open = async () => {
       }
       await button.click();
       const text = await page.getByRole("dialog").innerText();
-      await page.getByRole("button", { name: "OK" }).click();
+      await page.getByRole("button", { name: "Cancel" }).click();
       return text;
     },
     // The date fields of the date pickers, in the order of the page. Each is the field's hidden

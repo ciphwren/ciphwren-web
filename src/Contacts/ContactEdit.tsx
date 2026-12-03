@@ -19,7 +19,7 @@ import IconSave from "@mui/icons-material/Save";
 
 import ConfirmationDialog from "../widgets/ConfirmationDialog";
 
-import { CachedCollection } from "../Pim/helpers";
+import { CachedCollection, saveFailed } from "../Pim/helpers";
 
 import * as uuid from "uuid";
 import ICAL from "ical.js";
@@ -452,7 +452,7 @@ class ContactEdit extends React.PureComponent<PropsType> {
       }
       await this.props.onSave(contact, this.state.collectionUid, this.props.item);
       this.props.goBack();
-    })();
+    })().catch(saveFailed);
   }
 
   public onDeleteRequest() {

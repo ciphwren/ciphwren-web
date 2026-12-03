@@ -106,7 +106,8 @@ export const collections = handleActions(
       actions.collectionUpload,
       actions.unsetCacheCollection
     ).toString()]: (state: CacheCollectionsData, action: ActionMeta<CacheCollection, { colUid: string, deleted: boolean }>) => {
-      if (action.payload !== undefined) {
+      // (a failed upload has the error as its payload)
+      if ((action.payload !== undefined) && !action.error) {
         if (action.meta.deleted) {
           return state.remove(action.meta.colUid);
         } else {
@@ -138,7 +139,8 @@ export const items = handleActions(
     ).toString()]: (state: CacheItemsData, action_: any) => {
       // Fails without it for some reason
       const action = action_ as ActionMeta<CacheItem[], { colUid: string, items: Etebase.Item[] }>;
-      if (action.payload !== undefined) {
+      // (a failed batch has the error as its payload)
+      if ((action.payload !== undefined) && !action.error) {
         return state.withMutations((state) => {
           let i = 0;
           for (const item of action.meta.items) {
@@ -199,23 +201,31 @@ export const fetchCount = handleAction(
   0
 );
 
+// The same error again (e.g. from every sync, every few minutes, or every time the items are read
+// again) isn't added while it's still in the list: thousands of them would pile up in an open tab
+function withErrors(state: List<Error>, errors: Error[]) {
+  return state.withMutations((list) => {
+    for (const error of errors) {
+      if (!list.some((x) => (x.name === error.name) && (x.message === error.message))) {
+        list.push(error);
+      }
+    }
+  });
+}
+
 export const errorsReducer = handleActions(
   {
     [combineActions(
       actions.performSync
-    ).toString()]: (state: List<Error>, action: Action<any>) => {
+    ).toString()]: (state: List<Error>, action: Action<Error>) => {
       if (action.error) {
-        return state.push(action.payload);
+        return withErrors(state, [action.payload]);
       }
 
       return state;
     },
-    [actions.appendError.toString()]: (state: List<Error>, action: Action<any>) => {
-      if (Array.isArray(action.payload)) {
-        return state.push(...action.payload);
-      } else {
-        return state.push(action.payload);
-      }
+    [actions.appendError.toString()]: (state: List<Error>, action: Action<Error | Error[]>) => {
+      return withErrors(state, (Array.isArray(action.payload)) ? action.payload : [action.payload]);
     },
     [actions.clearErros.toString()]: (state: List<Error>, _action: Action<any>) => {
       return state.clear();
@@ -231,6 +241,21 @@ export const messagesReducer = handleActions(
     },
     [actions.popMessage.toString()]: (state: List<Message>, _action: Action<unknown>) => {
       return state.remove(0);
+    },
+    // A change the server refused, e.g. because the account is read only after its subscription
+    // ended: said at once, as nothing was saved (reading still works, syncing only reads)
+    [combineActions(
+      actions.itemBatch,
+      actions.collectionUpload
+    ).toString()]: (state: List<Message>, action: Action<unknown>) => {
+      if (action.error && (action.payload instanceof Etebase.PermissionDeniedError)) {
+        const reason = (action.payload.message) ? ` (${action.payload.message})` : "";
+        return state.push({
+          message: `The server doesn't accept changes from this account at the moment${reason}, for example when its subscription has ended. Nothing was saved; everything can still be read.`,
+          severity: "error",
+        });
+      }
+      return state;
     },
   },
   List([])

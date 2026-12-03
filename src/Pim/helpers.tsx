@@ -127,6 +127,14 @@ export async function itemDelete(etebase: Etebase.Account, collection: Etebase.C
   await asyncDispatch(itemBatch(collection, itemMgr, [eteItem]));
 }
 
+// For the editors: a save that failed stays in the editor, with what was typed. A change the server
+// refused (e.g. a read-only account) was already said with a message, other errors are listed.
+export function saveFailed(e: unknown) {
+  if (!(e instanceof Etebase.PermissionDeniedError)) {
+    store.dispatch(appendError(e as Error));
+  }
+}
+
 interface PimFabPropsType {
   onClick: () => void;
 }

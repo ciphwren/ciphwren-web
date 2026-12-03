@@ -12,11 +12,12 @@ point them at a real server or account.
 ## Running them
 
 1. An Etebase test server that allows signing up, e.g. the `test-server` image of our Etebase server
-   (`docker/test-server` in its repository), on `http://127.0.0.1:3735`:
+   (`docker/test-server` in its repository), on `http://127.0.0.1:3735`, with its internal API on
+   (`08-read-only.js` uses it to make an account read only):
 
    ```
    docker build -t etebase-test-server -f docker/test-server/Dockerfile https://github.com/nikossvnk/ciphwren-server.git
-   docker run -d --name etebase-test -p 127.0.0.1:3735:3735 etebase-test-server
+   docker run -d --name etebase-test -p 127.0.0.1:3735:3735 -e ETEBASE_INTERNAL_API_SECRET=e2e-internal-secret-of-the-test-server etebase-test-server
    ```
 
 2. The dependencies of the app (`npm ci` in the root of the repository) and of the tests:
@@ -49,6 +50,7 @@ the page is saved as `failed-<test>.png`.
 | `E2E_APP_URL` | `http://localhost:8766` | Where `run.js` serves the app |
 | `E2E_SERVER` | `http://127.0.0.1:3735` | The Etebase test server |
 | `E2E_USER`, `E2E_PASSWORD` | `web-tester`, `web-tester-password` | The test account, created by `setup.js` |
+| `E2E_INTERNAL_SECRET` | `e2e-internal-secret-of-the-test-server` | The test server's `ETEBASE_INTERNAL_API_SECRET` |
 | `E2E_CHROMIUM` | Playwright's Chromium | The Chromium binary to use |
 
 ## Writing tests
