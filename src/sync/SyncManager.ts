@@ -30,6 +30,9 @@ export class SyncManager {
 
   protected etebase: Etebase.Account;
   protected isSyncing: boolean;
+  // The error last shown from a sync ("name: message"), which later syncs don't show again until
+  // one works (otherwise it would be added again after every sync, every few minutes)
+  private shownError?: string;
 
   private async fetchCollection(col: Etebase.Collection) {
     const storeState = store.getState() as unknown as StoreState;
@@ -95,6 +98,7 @@ export class SyncManager {
 
     try {
       const stoken = await this.fetchAllCollections();
+      this.shownError = undefined;
       return stoken;
     } catch (e) {
       if (alwaysThrowErrors) {
@@ -104,11 +108,12 @@ export class SyncManager {
       if (e instanceof Etebase.NetworkError || e instanceof Etebase.TemporaryServerError) {
         // Ignore network errors
         return null;
-      } else if (e instanceof Etebase.PermissionDeniedError) {
-        store.dispatch(appendError(e));
-        return null;
-      } else if (e instanceof Etebase.HttpError) {
-        store.dispatch(appendError(e));
+      } else if (e instanceof Etebase.PermissionDeniedError || e instanceof Etebase.HttpError) {
+        const key = `${e.name}: ${e.message}`;
+        if (key !== this.shownError) {
+          this.shownError = key;
+          store.dispatch(appendError(e));
+        }
         return null;
       }
       throw e;

@@ -34,7 +34,7 @@ import { getCurrentTimezone } from "../helpers";
 import { EventType, timezoneLoadFromName } from "../pim-types";
 import RRule, { RRuleOptions, rruleToRecur } from "../widgets/RRule";
 
-import { CachedCollection } from "../Pim/helpers";
+import { CachedCollection, saveFailed } from "../Pim/helpers";
 
 interface PropsType {
   collections: CachedCollection[];
@@ -236,7 +236,8 @@ export default class EventEdit extends React.PureComponent<PropsType> {
     this.props.onSave(event, this.state.collectionUid, this.props.item)
       .then(() => {
         this.props.goBack();
-      });
+      })
+      .catch(saveFailed);
   }
 
   public onDeleteRequest() {

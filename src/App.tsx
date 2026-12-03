@@ -313,9 +313,12 @@ export default function App() {
           <ConfirmationDialog
             title="Sync Errors"
             open={errorsDialog}
-            labelOk="OK"
+            labelOk="Clear all"
             onCancel={() => setErrorsDialog(false)}
-            onOk={() => setErrorsDialog(false)}
+            onOk={() => {
+              dispatch(actions.clearErros(etebase!));
+              setErrorsDialog(false);
+            }}
           >
             <h4>
               Please contact developers if any of the errors below persist.

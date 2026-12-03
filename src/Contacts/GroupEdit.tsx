@@ -16,7 +16,7 @@ import IconSave from "@mui/icons-material/Save";
 
 import ConfirmationDialog from "../widgets/ConfirmationDialog";
 
-import { CachedCollection } from "../Pim/helpers";
+import { CachedCollection, saveFailed } from "../Pim/helpers";
 
 import * as uuid from "uuid";
 import ICAL from "ical.js";
@@ -181,7 +181,8 @@ class GroupEdit extends React.PureComponent<PropsType> {
     this.props.onSave(group, this.state.collectionUid, this.props.item)
       .then(() => {
         this.props.goBack();
-      });
+      })
+      .catch(saveFailed);
   }
 
   public onDeleteRequest() {
