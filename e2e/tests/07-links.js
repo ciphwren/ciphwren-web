@@ -2,7 +2,7 @@
 // repository, none to EteSync's services and none to pages that don't exist
 const { check, open, run } = require("../lib");
 
-const repo = "https://github.com/nikossvnk/ciphwren-web";
+const repo = "https://github.com/ciphwren/ciphwren-web";
 const allowed = [repo, repo + "/issues"];
 
 // The links of the page that go to another site

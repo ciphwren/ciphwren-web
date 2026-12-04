@@ -10,7 +10,7 @@
     "@mui/x-date-pickers": "^9.18.0",
     "@types/color": "^4.2.1",
     "color": "^5.0.3",
-    "etebase": "https://github.com/nikossvnk/etebase-js/releases/download/v0.44.3/etebase-0.44.3.tgz",
+    "etebase": "https://github.com/ciphwren/etebase-js/releases/download/v0.44.4/ciphwren-etebase-0.44.4.tgz",
     "fuse.js": "^7.5.0",
     "ical.js": "^2.2.1",
     "immutable": "^5.2.1",
