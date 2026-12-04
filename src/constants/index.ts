@@ -8,5 +8,5 @@ export const defaultServerUrl: string | undefined = import.meta.env.REACT_APP_DE
 // Where accounts are created when the app is hosted by a service with its own signup (its dashboard): the signup
 // page then links there instead of signing up on the server directly
 export const signupUrl: string | undefined = import.meta.env.VITE_SIGNUP_URL || undefined;
-export const sourceCode = "https://github.com/nikossvnk/ciphwren-web";
+export const sourceCode = "https://github.com/ciphwren/ciphwren-web";
 export const reportIssue = sourceCode + "/issues";

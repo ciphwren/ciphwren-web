@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nikossvnk/ciphwren-web/releases"><strong>Download a release</strong></a>
+  <a href="https://github.com/ciphwren/ciphwren-web/releases"><strong>Download a release</strong></a>
   &nbsp;·&nbsp;
   <a href="#running-it">Running it</a>
   &nbsp;·&nbsp;
@@ -28,8 +28,8 @@
 - Import `.ics` and `.vcf` files, and see the change history of every item.
 - Light and dark themes.
 
-For notes and bookmarks, see [Ciphwren Notes](https://github.com/nikossvnk/ciphwren-notes) (Android) and
-[Ciphwren Desktop](https://github.com/nikossvnk/ciphwren-desktop) (Linux, everything in one app).
+For notes and bookmarks, see [Ciphwren Notes](https://github.com/ciphwren/ciphwren-notes) (Android) and
+[Ciphwren Desktop](https://github.com/ciphwren/ciphwren-desktop) (Linux, everything in one app).
 
 <details>
 <summary>Screenshots</summary>
@@ -46,10 +46,10 @@ For notes and bookmarks, see [Ciphwren Notes](https://github.com/nikossvnk/ciphw
 
 ## Running it
 
-You need an Etebase server, e.g. [ciphwren-server](https://github.com/nikossvnk/ciphwren-server). The app has no
+You need an Etebase server, e.g. [ciphwren-server](https://github.com/ciphwren/ciphwren-server). The app has no
 default server: the login and signup pages ask for its URL (e.g. `https://etebase.example.com`).
 
-Each [release](https://github.com/nikossvnk/ciphwren-web/releases) has the built app as
+Each [release](https://github.com/ciphwren/ciphwren-web/releases) has the built app as
 `ciphwren-web-<version>.tgz`, with its SHA-256 checksum. Check the checksum, extract it
 (`tar -xzf ciphwren-web-<version>.tgz`) and serve the `ciphwren-web` directory with a web server. Opening the HTML
 files directly in the browser doesn't work.
