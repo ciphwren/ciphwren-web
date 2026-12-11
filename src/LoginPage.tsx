@@ -11,6 +11,7 @@ import LoginForm from "./components/LoginForm";
 import AuthHeader from "./widgets/AuthHeader";
 import Divider from "@mui/material/Divider";
 import IconCode from "@mui/icons-material/Code";
+import IconHome from "@mui/icons-material/Home";
 
 import { login } from "./store/actions";
 
@@ -62,10 +63,11 @@ export default function LoginPage() {
       <LoadingIndicator />
     );
   } else {
+    const linkStyle = { display: "flex", alignItems: "center", gap: 6, textDecoration: "none" };
     return (
       <Container style={{ maxWidth: "28rem" }}>
         <AuthHeader title="Log in to Ciphwren">
-          or {C.signupUrl ? <a href={C.signupUrl}>create an account</a> : <Link to={routeResolver.getRoute("signup")}>create an account</Link>}
+          or <Link to={routeResolver.getRoute("signup")}>create an account</Link>
         </AuthHeader>
         <LoginForm
           onSubmit={onFormSubmit}
@@ -73,12 +75,17 @@ export default function LoginPage() {
           error={fetchError}
         />
         <Divider sx={{ mt: 3, mb: 2 }} />
-        <ExternalLink
-          href={C.sourceCode}
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: "0.875rem", textDecoration: "none" }}
-        >
-          <IconCode fontSize="small" /> Source code
-        </ExternalLink>
+        <div style={{ display: "flex", justifyContent: "center", gap: 24, fontSize: "0.875rem" }}>
+          <ExternalLink href={C.website} style={linkStyle}>
+            <IconHome fontSize="small" /> Website
+          </ExternalLink>
+          <ExternalLink href={C.sourceCode} style={linkStyle}>
+            <IconCode fontSize="small" /> Source code
+          </ExternalLink>
+        </div>
+        <p style={{ textAlign: "center", fontSize: "0.875rem" }}>
+          <ExternalLink href={C.faq + "#web-client"}>Is the web client safe to use?</ExternalLink>
+        </p>
       </Container>
     );
   }

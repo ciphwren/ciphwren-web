@@ -16,7 +16,7 @@ vi.mock("./constants", async (importOriginal) => ({
   signupUrl: "https://app.example.com/signup",
 }));
 
-it("sends people to the signup URL instead of signing up when one is set", () => {
+function renderSignupPage() {
   const container = document.createElement("div");
   const root = createRoot(container);
   act(() => {
@@ -28,8 +28,23 @@ it("sends people to the signup URL instead of signing up when one is set", () =>
       </Provider>
     );
   });
+  return { container, unmount: () => act(() => root.unmount()) };
+}
+
+it("sends people to the signup URL instead of signing up when one is set", () => {
+  const { container, unmount } = renderSignupPage();
   const link = Array.from(container.querySelectorAll("a")).find((a) => a.textContent === "Create an account");
   expect(link?.getAttribute("href")).toBe("https://app.example.com/signup");
   expect(container.querySelector("input[name=password]")).toBeNull();
-  act(() => root.unmount());
+  unmount();
+});
+
+it("signs up on your own server with Advanced settings, even when a signup URL is set", () => {
+  const { container, unmount } = renderSignupPage();
+  const advanced = container.querySelector<HTMLInputElement>("input[type=checkbox]")!;
+  act(() => advanced.click());
+  expect(container.querySelector("input[name=password]")).not.toBeNull();
+  expect(container.querySelector("input[type=url]")).not.toBeNull();
+  expect(Array.from(container.querySelectorAll("a")).some((a) => a.textContent === "Create an account")).toBe(false);
+  unmount();
 });

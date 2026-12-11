@@ -8,12 +8,14 @@ import TextField from "@mui/material/TextField";
 import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Switch from "@mui/material/Switch";
+import FormHelperText from "@mui/material/FormHelperText";
 
 import { routeResolver } from "./App";
 
 import Container from "./widgets/Container";
 import PasswordField from "./widgets/PasswordField";
 import AuthHeader from "./widgets/AuthHeader";
+import ExternalLink from "./widgets/ExternalLink";
 
 import LoadingIndicator from "./widgets/LoadingIndicator";
 import Alert from "@mui/material/Alert";
@@ -51,18 +53,6 @@ export default function SignupPage() {
   if (credentials) {
     return (
       <Navigate to={routeResolver.getRoute("wizard")} replace />
-    );
-  }
-
-  if (C.signupUrl) {
-    return (
-      <Container style={{ maxWidth: "28rem" }}>
-        <AuthHeader title="Create your account">
-          or <Link to={routeResolver.getRoute("home")}>log in to your account</Link>
-        </AuthHeader>
-        <p>Accounts are created on the account dashboard.</p>
-        <Button variant="contained" color="primary" size="large" fullWidth href={C.signupUrl}>Create an account</Button>
-      </Container>
     );
   }
 
@@ -172,6 +162,7 @@ export default function SignupPage() {
           error={!!errors.server}
           helperText={errors.server}
           label="Server"
+          placeholder="https://etebase.example.com"
           value={server}
           onChange={handleInputChange(setServer)}
         />
@@ -180,12 +171,47 @@ export default function SignupPage() {
     );
   }
 
+  // Shown when there's a default server or a signup URL: with neither, the server always has to be entered
+  const advancedSwitch = (C.defaultServerUrl || C.signupUrl) && (
+    <FormGroup>
+      <FormControlLabel
+        control={
+          <Switch
+            color="primary"
+            checked={showAdvanced}
+            onChange={() => setShowAdvanced(!showAdvanced)}
+          />
+        }
+        label="Advanced settings"
+      />
+    </FormGroup>
+  );
+
   if (loading) {
     return (
       <div style={{ textAlign: "center" }}>
         <LoadingIndicator />
         <p>Deriving encryption data...</p>
       </div>
+    );
+  }
+
+  // Accounts on the default server are created on its service's site; with Advanced settings, on your own server here
+  if (C.signupUrl && !showAdvanced) {
+    const hosted = C.signupUrl === C.hostedSignupUrl;
+    return (
+      <Container style={{ maxWidth: "28rem" }}>
+        <AuthHeader title="Create your account">
+          or <Link to={routeResolver.getRoute("home")}>log in to your account</Link>
+        </AuthHeader>
+        <p>Accounts on {hosted ? "the Ciphwren server" : "this server"} are created on {hosted ? "the Ciphwren website" : "its own site"}.</p>
+        <Button variant="contained" color="primary" size="large" fullWidth href={C.signupUrl}>Create an account</Button>
+        {hosted && (
+          <p><ExternalLink href={C.pricing}>Plans and pricing</ExternalLink></p>
+        )}
+        {advancedSwitch}
+        <FormHelperText>Turn on Advanced settings to sign up on your own Etebase server.</FormHelperText>
+      </Container>
     );
   }
 
@@ -228,21 +254,7 @@ export default function SignupPage() {
           value={password}
           onChange={handleInputChange(setPassword)}
         />
-
-        {C.defaultServerUrl && (
-          <FormGroup>
-            <FormControlLabel
-              control={
-                <Switch
-                  color="primary"
-                  checked={showAdvanced}
-                  onChange={() => setShowAdvanced(!showAdvanced)}
-                />
-              }
-              label="Advanced settings"
-            />
-          </FormGroup>
-        )}
+        {advancedSwitch}
         {advancedSettings}
         {errors.general && (
           <Alert severity="error" style={styles.infoAlert}>{errors.general}</Alert>
