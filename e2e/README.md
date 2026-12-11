@@ -38,7 +38,8 @@ point them at a real server or account.
    node run.js 03-contacts.js     # or some of them
    ```
 
-`run.js` builds the app with the test server as its default server (into `e2e/build`), serves it on
+`run.js` builds the app with the test server as its default server and the in-app signup form
+(`VITE_SIGNUP_URL=""`) into `e2e/build`, serves it on
 `http://localhost:8766` and runs the tests one after the other. `E2E_NO_BUILD=1` skips the build and
 uses the one from the last run. A full run takes about 2 minutes. When a test fails, a screenshot of
 the page is saved as `failed-<test>.png`.

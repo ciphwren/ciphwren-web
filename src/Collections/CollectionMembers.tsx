@@ -15,6 +15,9 @@ import AppBarOverride from "../widgets/AppBarOverride";
 import Container from "../widgets/Container";
 import LoadingIndicator from "../widgets/LoadingIndicator";
 import ConfirmationDialog from "../widgets/ConfirmationDialog";
+import ExternalLink from "../widgets/ExternalLink";
+
+import * as C from "../constants";
 
 import { useCredentials } from "../credentials";
 import { getCollectionManager } from "../etebase-helpers";
@@ -141,6 +144,7 @@ export default function CollectionMembers(props: PropsType) {
           <p>
             Would you like to revoke {revokeUser?.username}'s access?<br />
             Please be advised that a malicious user would potentially be able to retain access to encryption keys.
+            Please refer to the <ExternalLink href={C.faq + "#revoke-access"}>FAQ</ExternalLink> for more information.
           </p>
         )}
       </ConfirmationDialog>

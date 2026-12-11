@@ -7,7 +7,8 @@ import TextField from "@mui/material/TextField";
 import FormGroup from "@mui/material/FormGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Switch from "@mui/material/Switch";
-
+import FormHelperText from "@mui/material/FormHelperText";
+import ExternalLink from "../widgets/ExternalLink";
 import PasswordField from "../widgets/PasswordField";
 
 import * as C from "../constants";
@@ -70,6 +71,9 @@ export default function LoginForm(props: PropsType) {
   const styles = {
     form: {
     },
+    forgotPassword: {
+      paddingTop: 20,
+    },
     infoAlert: {
       marginTop: 20,
     },
@@ -99,6 +103,7 @@ export default function LoginForm(props: PropsType) {
           helperText={errors.errorServer}
           label="Server"
           value={server}
+          placeholder="https://etebase.example.com"
           onChange={handleInputChange(setServer)}
         />
         <br />
@@ -137,6 +142,9 @@ export default function LoginForm(props: PropsType) {
           value={password}
           onChange={handleInputChange(setPassword)}
         />
+        <div style={styles.forgotPassword}>
+          <ExternalLink href={C.faq + "#forgot-password"}>Forgot password?</ExternalLink>
+        </div>
         {C.defaultServerUrl && (
           <FormGroup>
             <FormControlLabel
@@ -150,6 +158,11 @@ export default function LoginForm(props: PropsType) {
               label="Advanced settings"
             />
           </FormGroup>
+        )}
+        {C.defaultServerUrl && !showAdvanced && (
+          <FormHelperText>
+            Uses {C.defaultServerUrl === C.hostedServerUrl ? "the Ciphwren server" : C.defaultServerUrl} unless you set your own under Advanced settings.
+          </FormHelperText>
         )}
         {advancedSettings}
 

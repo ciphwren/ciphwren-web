@@ -4,7 +4,7 @@
 
 <p align="center">
   End-to-end encrypted contacts, calendars and tasks in the browser.<br />
-  Syncs with an Etebase server you run yourself.
+  Syncs with the hosted Ciphwren server or an Etebase server you run yourself.
 </p>
 
 <p align="center">
@@ -46,8 +46,14 @@ For notes and bookmarks, see [Ciphwren Notes](https://github.com/ciphwren/ciphwr
 
 ## Running it
 
-You need an Etebase server, e.g. [ciphwren-server](https://github.com/ciphwren/ciphwren-server). The app has no
-default server: the login and signup pages ask for its URL (e.g. `https://etebase.example.com`).
+A hosted instance is at **https://web.ciphwren.com/**. To run it yourself, see below; running a release locally,
+after checking its checksum, means you don't have to trust the hosted copy. More on that in the
+[FAQ](https://www.ciphwren.com/faq#web-client).
+
+The app logs in to the hosted Ciphwren server (`https://api.ciphwren.com/`) unless you set your own under
+"Advanced settings" on the login page, e.g. a [ciphwren-server](https://github.com/ciphwren/ciphwren-server)
+(`https://etebase.example.com`). Accounts on the hosted server are created on [ciphwren.com](https://www.ciphwren.com/);
+with "Advanced settings", the signup page signs up on your own server.
 
 Each [release](https://github.com/ciphwren/ciphwren-web/releases) has the built app as
 `ciphwren-web-<version>.tgz`, with its SHA-256 checksum. Check the checksum, extract it
@@ -71,12 +77,13 @@ Build-time settings, as environment variables:
 
 | Variable | What it does |
 | --- | --- |
-| `REACT_APP_DEFAULT_API_PATH` | A default server, so people don't have to enter it (another one can still be set under "Advanced settings"). |
-| `VITE_SIGNUP_URL` | Sends "create an account" to this URL instead of the signup form, for a service that creates accounts on its own site. |
+| `REACT_APP_DEFAULT_API_PATH` | The default server (another one can still be set under "Advanced settings"). Unset: the hosted Ciphwren server, `https://api.ciphwren.com/`. Set to an empty string: no default, the login and signup pages ask for the server. |
+| `VITE_SIGNUP_URL` | Sends "create an account" to this URL instead of the signup form, for a service that creates accounts on its own site ("Advanced settings" still signs up on another server). Unset: `https://app.ciphwren.com/signup` when the default server is the hosted one, none otherwise. Set to an empty string: always the signup form. |
 | `PUBLIC_URL` | Serves the app from a subdirectory, e.g. `/subdir-name/`. |
 
 ```
-REACT_APP_DEFAULT_API_PATH=https://etebase.example.com/ VITE_SIGNUP_URL=https://app.example.com/signup npm run build
+REACT_APP_DEFAULT_API_PATH=https://etebase.example.com/ npm run build   # your own server as the default
+REACT_APP_DEFAULT_API_PATH= npm run build                               # no default server
 ```
 
 ## Development

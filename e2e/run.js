@@ -10,8 +10,8 @@ function build() {
   console.log(`Building the app for ${config.serverUrl}`);
   const r = spawnSync("npx", ["vite", "build", "--outDir", buildDir, "--emptyOutDir", "--logLevel", "warn"], {
     cwd: path.join(__dirname, ".."),
-    // The tests log in to the test server, which is the default one of this build
-    env: { ...process.env, REACT_APP_DEFAULT_API_PATH: config.serverUrl.replace(/\/*$/, "/") },
+    // The tests log in to the test server, which is the default one of this build, and sign up on it directly
+    env: { ...process.env, REACT_APP_DEFAULT_API_PATH: config.serverUrl.replace(/\/*$/, "/"), VITE_SIGNUP_URL: "" },
     stdio: "inherit",
   });
   if (r.status !== 0) {
