@@ -7,6 +7,6 @@
   },
   "dependencies": {
     "etebase": "https://github.com/ciphwren/etebase-js/releases/download/v0.44.4/ciphwren-etebase-0.44.4.tgz",
-    "playwright-core": "^1.65.1"
+    "playwright-core": "^1.66.1"
   }
 }
